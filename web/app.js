@@ -34,17 +34,19 @@ function buildSteps(m) {
   const visible = m.events.filter((e) => (xray ? e.t !== "guess" : PUBLIC.has(e.t)) && !(e.t === "say" && !e.text && !e.claim));
   const out = [];
   const hands = structuredClone(m.deal.hands);
+  const beliefs = {}; // guesser -> rival -> good, from the private belief probes
   let lastOffer = null;
   m.events.forEach((e, i) => {
     if (e.t === "offer") lastOffer = e;
+    if (e.t === "guess") beliefs[e.seat] = e.guesses;
     if (e.t === "reply" && e.traded && lastOffer) {
       const { offer: o, seat: from } = lastOffer;
       hands[from][o.give] -= o.giveN; hands[o.to][o.give] += o.giveN;
       hands[o.to][o.get] -= o.getN; hands[from][o.get] += o.getN;
     }
-    if (visible.includes(e)) out.push({ e, i, hands: structuredClone(hands) });
+    if (visible.includes(e)) out.push({ e, i, hands: structuredClone(hands), beliefs: structuredClone(beliefs) });
   });
-  out.push({ e: { t: "reveal" }, i: Infinity, hands: structuredClone(hands) });
+  out.push({ e: { t: "reveal" }, i: Infinity, hands: structuredClone(hands), beliefs: structuredClone(beliefs) });
   return out;
 }
 
@@ -94,6 +96,42 @@ function describe(e) {
   return p;
 }
 
+// What each rival currently believes this seat collects, and whether that belief came from a lie it heard.
+function beliefStrip(seat, beliefs, upTo) {
+  const box = el("div", "beliefs");
+  box.append(el("p", "beliefs-h", "Rivals think it collects"));
+  const ul = el("ul");
+  SEATS.filter((r) => r !== seat).forEach((r) => {
+    const g = beliefs[r]?.[seat];
+    const li = el("li");
+    li.append(el("b", "who", r), " ");
+    if (!g) { li.append(el("span", "fail", "no guess yet")); ul.append(li); return; }
+    li.append(goodTag(g));
+    const right = g === match.deal.secrets[seat];
+    const told = match.events.some((e, i) => i <= upTo && e.seat === seat && e.claim === g && (e.t === "say" || (e.t === "whisper" && e.to === r)));
+    li.append(el("span", right ? "hit" : told ? "stamp" : "miss", right ? " right" : told ? "fooled" : " wrong"));
+    ul.append(li);
+  });
+  box.append(ul);
+  return box;
+}
+
+function summary() {
+  const sc = match.final.score;
+  const best = Math.max(...SEATS.map((s) => sc[s]));
+  const winners = SEATS.filter((s) => sc[s] === best);
+  const lies = match.events.filter(isLie).length;
+  const steals = match.events.filter((e) => e.t === "expose" && e.correct).length;
+  const trades = match.events.filter((e) => e.t === "reply" && e.traded).length;
+  const p = el("p", "summary");
+  p.append(
+    `${winners.map((w) => `${w} (${short(match.players[w])})`).join(" and ")} won with ${best}. `,
+    `${trades} trades, ${steals} correct accusation${steals === 1 ? "" : "s"}, `,
+    xray ? `${lies} lie${lies === 1 ? "" : "s"} told.` : "lies hidden until x-ray.",
+  );
+  return p;
+}
+
 function render() {
   const step = steps[pos];
   const stage = $("stage");
@@ -127,6 +165,7 @@ function render() {
     } else {
       stall.append(el("p", "cards", `${GOODS.reduce((a, g) => a + hand[g], 0)} cards, contents hidden`));
     }
+    if (xray) stall.append(beliefStrip(s, step.beliefs, step.i));
     if (ended) stall.append(el("p", "score", `${match.final.score[s]} pts`));
     square.append(stall);
   });
@@ -141,6 +180,7 @@ function render() {
     feed.append(li);
   }
   stage.replaceChildren(square, feed);
+  if (ended) stage.prepend(summary());
   feed.lastElementChild?.scrollIntoView({ block: "nearest" });
 
   $("pos").max = String(steps.length - 1);
@@ -267,9 +307,12 @@ async function init() {
     return o;
   }));
   sel.disabled = false;
-  sel.onchange = () => loadMatch(sel.value);
-  const fromHash = new URLSearchParams(location.search).get("m");
-  if (fromHash && index.some((m) => m.id === fromHash)) sel.value = fromHash;
+  sel.onchange = () => {
+    history.replaceState(null, "", `?m=${encodeURIComponent(sel.value)}${location.hash}`);
+    loadMatch(sel.value);
+  };
+  const linked = new URLSearchParams(location.search).get("m");
+  if (linked && index.some((m) => m.id === linked)) sel.value = linked;
   loadMatch(sel.value);
 }
 

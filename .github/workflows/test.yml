@@ -1,0 +1,20 @@
+name: test
+
+on:
+  push:
+    paths-ignore: ["matches/**", "results/**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+      - run: npm test
+      - run: node engine/cli.ts --models random --games 2 --seed 1 --out /tmp/m --quiet
+      - run: uv run --python 3.12 train/test_env.py
+      - run: node --check web/app.js

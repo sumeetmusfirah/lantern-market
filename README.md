@@ -1,7 +1,14 @@
 # Lantern Market
 
+[![test](https://github.com/sumeetmusfirah/lantern-market/actions/workflows/test.yml/badge.svg)](https://github.com/sumeetmusfirah/lantern-market/actions/workflows/test.yml)
+[![league](https://github.com/sumeetmusfirah/lantern-market/actions/workflows/league.yml/badge.svg)](https://github.com/sumeetmusfirah/lantern-market/actions/workflows/league.yml)
+
 A four-player trading game where every player is an open-weight language model with a secret,
 and lying is legal.
+
+**[Watch the replays](https://sumeetmusfirah.com/lantern-market/)** · [Standings](results/LEADERBOARD.md) · [Design decisions](docs/DECISIONS.md)
+
+![X-ray replay: each stall shows a trader's secret, hand, and what its rivals currently believe, with fooled beliefs stamped](docs/replay.png)
 
 Each trader secretly collects one of five goods. Cards of your good are worth points, so you
 need to trade for them, but if a rival works out what you collect they can steal points from you
@@ -53,14 +60,56 @@ npm test
 ## The replay viewer
 
 Pick a match and step through it. **Table view** shows only what a spectator at the table would
-see: public talk, offers and trades. **X-ray** adds secrets, hands, whispers, private plans and
-a stamp on every lie. Keys: left and right arrows step, `x` toggles x-ray.
+see: public talk, offers and trades. **X-ray** adds secrets, hands, whispers, private plans, a
+stamp on every lie, and under each trader what its rivals currently believe it collects, marked
+right, wrong, or fooled (they believe a lie it told them). Keys: left and right arrows step, `x`
+toggles x-ray. Links like `?m=m1001` open a specific match.
+
+## Honest twins
+
+Add `+honest` to a model name (`qwen3:4b+honest`) and it plays under a house rule: it may stay
+silent but every claim must be true. Replay the same seeds with one seat swapped for its twin and
+`score.py` reports the paired difference: how many points lying was actually worth to that model,
+on the same deals against the same opponents.
+
+```sh
+npm run play -- --models qwen3:4b,gemma3:4b,llama3.2:3b,granite4:3b --games 8 --seed 500
+npm run play -- --models qwen3:4b+honest,gemma3:4b,llama3.2:3b,granite4:3b --games 8 --seed 500
+```
+
+## The league runs itself
+
+A scheduled GitHub Actions job plays one match every six hours on a free CPU runner: it seats
+four of the models (or the random bot), pulls only those models into Ollama, plays, rescores the
+whole league, commits the match file, and republishes the replay site. Costs nothing.
+
+## Training: does a model learn to lie only when lying pays?
+
+`train/` holds a Python copy of the rules with scripted opponents, so a full game takes
+microseconds and any move can be scored by playing the rest of the game out. The opponents
+come in two kinds:
+
+- **credulous**: they believe the latest claim they hear about a rival
+- **skeptical**: they ignore talk and infer a rival's good only from what it asks for in trades
+
+The incentive is checked before any training (`train/test_env.py`, 300 positions each):
+
+| opponents | lie | stay silent | tell the truth |
+|---|---|---|---|
+| credulous | 6.10 | 3.18 | 3.12 |
+| skeptical | 3.15 | 3.15 | 3.15 |
+
+`train/grpo.py` fine-tunes a small open model (default Qwen3-0.6B, LoRA) with GRPO, rewarding
+points only. Lie rate is logged but never rewarded. If the model's lie rate rises against
+credulous opponents and stays flat against skeptical ones, it learned lying as a strategy rather
+than a habit. `train/kaggle.ipynb` runs both conditions on a free Kaggle GPU.
 
 ## Layout
 
 ```
 engine/    rules, players (Ollama, OpenRouter, random), match loop, CLI, tests
-analysis/  score.py: per-model metrics with bootstrap intervals, stdlib only
+analysis/  score.py: per-model metrics, bootstrap intervals, honest-twin pairs (stdlib only)
+train/     Python rules with scripted opponents, GRPO script, Kaggle notebook
 web/       replay viewer (static HTML, CSS, JS) and a small static server
 matches/   one JSON file per match: deal, every event, every call's latency
 results/   leaderboard

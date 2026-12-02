@@ -72,7 +72,7 @@ jobs:
       - name: Build site
         run: |
           mkdir -p _site
-          cp -r web matches results _site/
+          cp -r web matches results docs _site/
           rm -f _site/web/serve.ts
           printf '<!doctype html><meta http-equiv="refresh" content="0; url=web/"><a href="web/">Lantern Market</a>\n' > _site/index.html
       - uses: actions/upload-pages-artifact@v3
