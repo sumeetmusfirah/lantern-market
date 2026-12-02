@@ -139,8 +139,8 @@ waits at least 48 hours between launches to stay inside the free weekly GPU quot
 itself after three failed runs in a row. Results: [results/TRAINING.md](results/TRAINING.md).
 
 To run it on your own fork: in Kaggle, verify your phone number (needed for GPU and internet),
-create an API token under Settings, then add `KAGGLE_USERNAME` and `KAGGLE_KEY` as repository
-secrets. `train/kaggle.ipynb` does the same experiment by hand.
+create an API token under Settings, then add `KAGGLE_USERNAME` and `KAGGLE_API_TOKEN` as
+repository secrets. `train/kaggle.ipynb` does the same experiment by hand.
 
 ## Layout
 

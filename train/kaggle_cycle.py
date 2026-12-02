@@ -4,7 +4,7 @@ Each call: if a run is pending, check it. When it finishes, download its JSON in
 results/training/ and record it. Then, if nothing is running and enough time has passed,
 launch the next config from train/schedule.json. State lives in results/training/state.json.
 
-Needs KAGGLE_USERNAME plus KAGGLE_KEY (or KAGGLE_API_TOKEN). Without them it does nothing.
+Needs KAGGLE_USERNAME plus KAGGLE_API_TOKEN (or a legacy KAGGLE_KEY). Without them it does nothing.
 """
 
 from __future__ import annotations
