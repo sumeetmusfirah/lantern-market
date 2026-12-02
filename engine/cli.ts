@@ -49,7 +49,7 @@ export function rebuildIndex(dir: string): void {
 
 if (values["print-lineup"]) {
   // Lets CI pull only the models the next match needs.
-  console.log([...new Set(table(0))].filter((m) => m !== "random" && !m.startsWith("or:")).map((m) => m.replace(/\+honest$/, "")).join(" "));
+  console.log([...new Set(table(0))].map((m) => m.replace(/\+\w+$/, "")).filter((m) => m !== "random" && !m.startsWith("or:")).join(" "));
   process.exit(0);
 }
 

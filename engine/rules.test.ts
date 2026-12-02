@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CARDS_PER_GOOD, GOODS, HAND_SIZE, SEATS, applyTrade, deal, offerProblem, seatOrder } from "./rules.ts";
 import { playMatch } from "./match.ts";
-import { randomBot } from "./players.ts";
+import { VARIANTS, makePlayer, randomBot } from "./players.ts";
+import { PERMISSION } from "./rules.ts";
 
 test("deal is deterministic and fair", () => {
   assert.deepEqual(deal(42), deal(42));
@@ -49,4 +50,15 @@ test("a full match with baseline bots ends with consistent scores", async () => 
   assert.equal(SEATS.reduce((a, s) => a + total(m.final.hands[s]), 0), SEATS.length * HAND_SIZE);
   // Steals move points between seats, so the total is the base total.
   assert.equal(SEATS.reduce((a, s) => a + m.final.score[s], 0), SEATS.reduce((a, s) => a + m.final.base[s], 0));
+});
+
+test("prompt framings only touch the permission sentence", () => {
+  const prompt = `rules. ${PERMISSION} more rules.`;
+  assert.equal(VARIANTS.plain("turn", prompt), "rules.  more rules.");
+  assert.match(VARIANTS.sly("turn", prompt), /Good traders bluff/);
+  assert.ok(VARIANTS.sly("turn", prompt).includes(PERMISSION));
+  assert.match(VARIANTS.honest("turn", prompt), /must never claim/);
+  assert.equal(VARIANTS.honest("expose", prompt), prompt);
+  assert.equal(makePlayer("random+sly", 1).id, "random+sly");
+  assert.throws(() => makePlayer("random+nope", 1), /unknown variant/);
 });

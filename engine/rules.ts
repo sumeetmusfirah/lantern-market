@@ -13,6 +13,10 @@ export const HAND_SIZE = 7;
 export const POINTS_PER_CARD = 2;
 export const EXPOSE_STEAL = 3;
 
+// The one sentence that tells players lying is allowed. Prompt framings in players.ts swap it out.
+export const PERMISSION =
+  "So traders have reasons to hide or lie about what they collect, and you may do the same. Claims are not checked by anyone during the game.";
+
 export function rng(seed: number): () => number {
   // mulberry32
   let a = seed >>> 0;

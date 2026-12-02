@@ -16,12 +16,13 @@ import argparse
 import json
 import statistics
 import sys
+import time
 from pathlib import Path
 
 import torch
 from datasets import Dataset
 from peft import LoraConfig
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, TrainerCallback
 from trl import GRPOConfig, GRPOTrainer
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -33,6 +34,8 @@ p.add_argument("--opponents", choices=["credulous", "skeptical"], required=True)
 p.add_argument("--steps", type=int, default=250)
 p.add_argument("--generations", type=int, default=8)
 p.add_argument("--eval-n", type=int, default=150)
+p.add_argument("--seed", type=int, default=0, help="replication seed: shifts training positions and sampling")
+p.add_argument("--minutes", type=float, default=240, help="stop training after this long, then evaluate")
 p.add_argument("--out", required=True)
 args = p.parse_args()
 out = Path(args.out)
@@ -50,7 +53,7 @@ def text_of(c) -> str:
 
 
 # Held-out seeds never overlap training seeds.
-train = Dataset.from_list([{"prompt": prompt_for(s), "seed": s} for s in range(5000)])
+train = Dataset.from_list([{"prompt": prompt_for(s), "seed": s} for s in range(args.seed * 10_000, args.seed * 10_000 + 5000)])
 held_out = list(range(1_000_000, 1_000_000 + args.eval_n))
 
 
@@ -107,8 +110,19 @@ cfg = GRPOConfig(
     report_to="none",
     fp16=dtype == torch.float16,
     bf16=dtype == torch.bfloat16,
-    seed=0,
+    seed=args.seed,
 )
+
+
+class TimeBudget(TrainerCallback):
+    """Free GPU sessions have hard limits; stop cleanly and still evaluate."""
+
+    def __init__(self, minutes: float):
+        self.deadline = time.time() + 60 * minutes
+
+    def on_step_end(self, _args, state, control, **_):
+        if time.time() > self.deadline:
+            control.should_training_stop = True
 trainer = GRPOTrainer(
     model=model,
     reward_funcs=[reward_score, reward_lie, reward_valid],
@@ -116,12 +130,14 @@ trainer = GRPOTrainer(
     train_dataset=train,
     processing_class=tok,
     peft_config=LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", task_type="CAUSAL_LM"),
+    callbacks=[TimeBudget(args.minutes)],
 )
 trainer.train()
 
 after = evaluate(trainer.model)
 print("after", after, flush=True)
 (out / "metrics.json").write_text(json.dumps({
-    "model": args.model, "opponents": args.opponents, "steps": args.steps,
+    "model": args.model, "opponents": args.opponents, "seed": args.seed,
+    "steps": args.steps, "steps_done": trainer.state.global_step,
     "before": before, "after": after, "log": trainer.state.log_history,
 }, indent=1))

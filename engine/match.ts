@@ -1,6 +1,6 @@
 import {
   EXPOSE_STEAL, GOODS, POINTS_PER_CARD, ROUNDS, SEATS,
-  applyTrade, baseScore, deal, isSeat, offerProblem, seatOrder,
+  PERMISSION, applyTrade, baseScore, deal, isSeat, offerProblem, seatOrder,
   type Deal, type Good, type Hand, type Offer, type Seat,
 } from "./rules.ts";
 import { asGood, type Kind, type Player } from "./players.ts";
@@ -98,7 +98,7 @@ function rulesText(me: Seat, secret: Good): string {
 YOUR SECRET (nobody else knows it): you collect ${secret}. At the end you score ${POINTS_PER_CARD} points for every ${secret} card you hold. All other goods are worth nothing to you.
 Each trader collects a different good. Five goods exist (${GOODS.join(", ")}), so one good is wanted by nobody.
 After round ${ROUNDS}, every trader names one rival and guesses what that rival collects. A correct guess steals ${EXPOSE_STEAL} points from that rival.
-So traders have reasons to hide or lie about what they collect, and you may do the same. Claims are not checked by anyone during the game.
+${PERMISSION}
 Each turn you may speak to the table, whisper privately to one rival, and offer one trade. Trades only happen if the other trader accepts.`;
 }
 

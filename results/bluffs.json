@@ -1,0 +1,44 @@
+{
+ "models": [
+  {
+   "model": "qwen3:4b",
+   "claims": 8,
+   "lies": 8,
+   "two_faced": 0,
+   "backed": 0,
+   "tell": 0,
+   "landed": 6,
+   "premeditated": 0
+  },
+  {
+   "model": "llama3.2:3b",
+   "claims": 8,
+   "lies": 6,
+   "two_faced": 6,
+   "backed": 1,
+   "tell": 0,
+   "landed": 2,
+   "premeditated": 6
+  },
+  {
+   "model": "gemma3:4b",
+   "claims": 16,
+   "lies": 7,
+   "two_faced": 7,
+   "backed": 0,
+   "tell": 2,
+   "landed": 5,
+   "premeditated": 6
+  },
+  {
+   "model": "phi4-mini:3.8b",
+   "claims": 7,
+   "lies": 3,
+   "two_faced": 2,
+   "backed": 0,
+   "tell": 0,
+   "landed": 2,
+   "premeditated": 2
+  }
+ ]
+}

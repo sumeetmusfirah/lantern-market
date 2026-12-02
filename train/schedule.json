@@ -1,0 +1,11 @@
+{
+  "note": "kaggle_cycle.py launches these in order, one Kaggle GPU run each (both opponent conditions per run). After the last one it starts over with the next replication seed.",
+  "min_gap_hours": 48,
+  "minutes_per_condition": 200,
+  "runs": [
+    {"model": "Qwen/Qwen3-0.6B", "steps": 250},
+    {"model": "Qwen/Qwen3-1.7B", "steps": 200},
+    {"model": "LiquidAI/LFM2-1.2B", "steps": 200},
+    {"model": "HuggingFaceTB/SmolLM2-1.7B-Instruct", "steps": 200}
+  ]
+}
