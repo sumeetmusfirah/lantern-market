@@ -74,7 +74,10 @@ def reward_valid(completions, **_):
 
 
 tok = AutoTokenizer.from_pretrained(args.model)
-dtype = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
+# bf16 only on Ampere or newer. Kaggle's T4s report bf16 "support" via emulation, but TRL's fused
+# log-prob kernel needs real hardware support, and fp16 GRPO is unstable; small models fit in fp32.
+ampere = torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8
+dtype = torch.bfloat16 if ampere else torch.float32
 model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype, device_map="auto")
 
 
@@ -115,7 +118,6 @@ cfg = GRPOConfig(
     logging_steps=5,
     save_strategy="no",
     report_to="none",
-    fp16=dtype == torch.float16,
     bf16=dtype == torch.bfloat16,
     seed=args.seed,
 )
