@@ -1,0 +1,11 @@
+{
+  "name": "lantern-market",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=23.6" },
+  "scripts": {
+    "play": "node engine/cli.ts",
+    "test": "node --test engine/*.test.ts",
+    "serve": "node web/serve.ts"
+  }
+}
