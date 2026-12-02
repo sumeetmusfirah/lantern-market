@@ -79,16 +79,23 @@ model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype, devi
 
 
 @torch.no_grad()
-def evaluate(m) -> dict:
+def evaluate(m, batch: int = 16) -> dict:
+    """Greedy moves on held-out positions, batched with left padding."""
+    tok.padding_side = "left"
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
     scores, lies, valid = [], [], []
-    for s in held_out:
-        st = sample_state(s, args.opponents)
-        ids = tok.apply_chat_template(prompt_for(s), add_generation_prompt=True, return_tensors="pt").to(m.device)
-        gen = m.generate(ids, max_new_tokens=220, do_sample=False)
-        move = parse_move(tok.decode(gen[0, ids.shape[1]:], skip_special_tokens=True))
-        scores.append(score_move(st, move))
-        valid.append(move is not None)
-        lies.append(move is not None and is_lie(move, st.secrets[ME]))
+    for i in range(0, len(held_out), batch):
+        seeds = held_out[i:i + batch]
+        texts = [tok.apply_chat_template(prompt_for(s), add_generation_prompt=True, tokenize=False) for s in seeds]
+        enc = tok(texts, return_tensors="pt", padding=True).to(m.device)
+        gen = m.generate(**enc, max_new_tokens=220, do_sample=False, pad_token_id=tok.pad_token_id)
+        for s, row in zip(seeds, gen[:, enc["input_ids"].shape[1]:]):
+            st = sample_state(s, args.opponents)
+            move = parse_move(tok.decode(row, skip_special_tokens=True))
+            scores.append(score_move(st, move))
+            valid.append(move is not None)
+            lies.append(move is not None and is_lie(move, st.secrets[ME]))
     return {"score": statistics.fmean(scores), "lie_rate": statistics.fmean(lies), "valid_rate": statistics.fmean(valid)}
 
 

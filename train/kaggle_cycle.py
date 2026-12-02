@@ -56,12 +56,12 @@ def collect(kernel: str, run: dict) -> bool:
     return any((dest / f"{c}.json").exists() for c in ("credulous", "skeptical"))
 
 
-def launch(user: str, cfg: dict) -> None:
+def launch(user: str, cfg: dict, slug: str = SLUG) -> None:
     body = (ROOT / "train" / "kaggle_run.py").read_text()
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, "run.py").write_text(f"CONFIG = {json.dumps(cfg)}\n\n{body}")
         Path(tmp, "kernel-metadata.json").write_text(json.dumps({
-            "id": f"{user}/{SLUG}", "title": SLUG, "code_file": "run.py", "language": "python",
+            "id": f"{user}/{slug}", "title": slug, "code_file": "run.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
             "dataset_sources": [], "competition_sources": [], "kernel_sources": [],
         }))
@@ -97,7 +97,8 @@ def main() -> int:
         if state["fails"] >= MAX_FAILS:
             state["paused"] = f"{MAX_FAILS} failed runs in a row"
 
-    last = max((h["pushed_at"] for h in state["history"]), default=None)
+    # Only successful runs start the quota gap; a crash from a code bug can be retried next day.
+    last = max((h["pushed_at"] for h in state["history"] if h["status"] == "ok"), default=None)
     gap = timedelta(hours=schedule["min_gap_hours"])
     if not state["pending"] and not state.get("paused") and (last is None or now() - datetime.fromisoformat(last) >= gap):
         k = state["next"]
