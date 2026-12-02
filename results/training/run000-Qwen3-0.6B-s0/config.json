@@ -1,0 +1,7 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "steps": 250,
+ "seed": 0,
+ "minutes": 200,
+ "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
+}

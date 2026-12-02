@@ -1,17 +1,21 @@
 {
  "next": 1,
- "pending": {
-  "name": "run000-Qwen3-0.6B-s0",
-  "index": 0,
-  "config": {
-   "model": "Qwen/Qwen3-0.6B",
-   "steps": 250,
-   "seed": 0,
-   "minutes": 200,
-   "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
-  },
-  "pushed_at": "2026-12-02T23:21:19.364193+00:00"
- },
- "fails": 0,
- "history": []
+ "pending": null,
+ "fails": 1,
+ "history": [
+  {
+   "name": "run000-Qwen3-0.6B-s0",
+   "index": 0,
+   "config": {
+    "model": "Qwen/Qwen3-0.6B",
+    "steps": 250,
+    "seed": 0,
+    "minutes": 200,
+    "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
+   },
+   "pushed_at": "2026-12-02T23:21:19.364193+00:00",
+   "status": "complete",
+   "finished_at": "2026-12-02T23:26:55.498264+00:00"
+  }
+ ]
 }

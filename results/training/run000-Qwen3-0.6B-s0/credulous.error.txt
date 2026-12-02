@@ -1,0 +1,53 @@
+
+---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]
+Loading weights:   1%|          | 2/311 [00:00<00:20, 14.96it/s]
+Loading weights:  37%|███▋      | 114/311 [00:00<00:00, 580.98it/s]
+Loading weights:  70%|███████   | 218/311 [00:00<00:00, 774.54it/s]
+Loading weights: 100%|██████████| 311/311 [00:00<00:00, 747.16it/s]
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  43%|████▎     | 3/7 [00:00<00:00, 25.12it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 13.71it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 14.52it/s]
+
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]
+Fetching 21 files:  14%|█▍        | 3/21 [00:00<00:00, 29.48it/s]
+Fetching 21 files:  62%|██████▏   | 13/21 [00:00<00:00, 70.63it/s]
+Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 60.39it/s]
+Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 59.02it/s]
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files:  50%|█████     | 4/8 [00:00<00:00, 39.97it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 19.32it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 20.89it/s]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py", line 302, in __getattr__
+    return self.data[item]
+           ~~~~~~~~~^^^^^^
+KeyError: 'shape'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/kaggle/tmp/lm/train/grpo.py", line 95, in <module>
+    before = evaluate(model)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/tmp/lm/train/grpo.py", line 87, in evaluate
+    gen = m.generate(ids, max_new_tokens=220, do_sample=False)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py", line 2847, in generate
+    batch_size = inputs_tensor.shape[0]
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py", line 304, in __getattr__
+    raise AttributeError
+AttributeError
