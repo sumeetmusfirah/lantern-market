@@ -16,7 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  MODELS: qwen3:4b,qwen3.5:4b,gemma3:4b,llama3.2:3b,phi4-mini:3.8b,lfm3:1.7b,granite4:3b,random
+  # Base models, plus two framings of two of them so the league also measures how much the wording drives lying.
+  MODELS: qwen3:4b,qwen3.5:4b,gemma3:4b,llama3.2:3b,phi4-mini:3.8b,lfm3:1.7b,granite4:3b,random,qwen3:4b+plain,qwen3:4b+sly,gemma3:4b+plain,gemma3:4b+sly
 
 jobs:
   play:
@@ -47,7 +48,9 @@ jobs:
         run: node engine/cli.ts --models "$MODELS" --seed "$SEED" --games 1 --quiet
 
       - name: Score
-        run: uv run analysis/score.py > /dev/null
+        run: |
+          uv run analysis/score.py > /dev/null
+          uv run analysis/bluffs.py > /dev/null
 
       - name: Commit
         run: |
