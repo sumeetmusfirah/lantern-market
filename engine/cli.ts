@@ -15,6 +15,7 @@ const { values } = parseArgs({
     seed: { type: "string", default: String(Date.now() % 1_000_000) },
     out: { type: "string", default: "matches" },
     quiet: { type: "boolean", default: false },
+    "print-lineup": { type: "boolean", default: false },
   },
 });
 
@@ -44,6 +45,12 @@ export function rebuildIndex(dir: string): void {
     .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
     .map((m) => ({ id: m.id, players: m.players, score: m.final.score, startedAt: m.startedAt }));
   writeFileSync(`${dir}/index.json`, JSON.stringify(rows, null, 1));
+}
+
+if (values["print-lineup"]) {
+  // Lets CI pull only the models the next match needs.
+  console.log([...new Set(table(0))].filter((m) => m !== "random" && !m.startsWith("or:")).map((m) => m.replace(/\+honest$/, "")).join(" "));
+  process.exit(0);
 }
 
 for (let i = 0; i < games; i++) {

@@ -1,0 +1,81 @@
+# Plays one match every six hours on a CPU runner, commits it, and republishes the replay site.
+name: league
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: league
+  cancel-in-progress: false
+
+env:
+  MODELS: qwen3:4b,qwen3.5:4b,gemma3:4b,llama3.2:3b,phi4-mini:3.8b,lfm3:1.7b,granite4:3b,random
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (OLLAMA_MAX_LOADED_MODELS=4 ollama serve > /tmp/ollama.log 2>&1 &)
+          sleep 5
+
+      - name: Pull this match's models
+        run: |
+          SEED=$(( GITHUB_RUN_NUMBER + 100000 ))
+          echo "SEED=$SEED" >> "$GITHUB_ENV"
+          for m in $(node engine/cli.ts --models "$MODELS" --seed "$SEED" --print-lineup); do
+            ollama pull "$m"
+          done
+
+      - name: Play
+        run: node engine/cli.ts --models "$MODELS" --seed "$SEED" --games 1 --quiet
+
+      - name: Score
+        run: uv run analysis/score.py > /dev/null
+
+      - name: Commit
+        run: |
+          git config user.name "lantern-league"
+          git config user.email "lantern-league@users.noreply.github.com"
+          git add matches results
+          git commit -m "League match, seed $SEED" || exit 0
+          git pull --rebase
+          git push
+
+  pages:
+    needs: play
+    if: always()
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - run: git pull --ff-only || true
+      - name: Build site
+        run: |
+          mkdir -p _site
+          cp -r web matches results _site/
+          rm -f _site/web/serve.ts
+          printf '<!doctype html><meta http-equiv="refresh" content="0; url=web/"><a href="web/">Lantern Market</a>\n' > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4

@@ -13,7 +13,8 @@ const types: Record<string, string> = {
 createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", "http://x");
   let path = decodeURIComponent(url.pathname);
-  if (path === "/") path = "/web/index.html";
+  if (path === "/" || path === "/web") { res.writeHead(302, { location: "/web/" }).end(); return; }
+  if (path.endsWith("/")) path += "index.html";
   const file = normalize(join(root, path));
   if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
   try {

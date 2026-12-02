@@ -24,9 +24,9 @@ def load(dirpath: Path) -> list[dict]:
     return [json.loads(p.read_text()) for p in sorted(dirpath.glob("m*.json"))]
 
 
-def bootstrap_ci(xs: list[float], n: int = 2000, seed: int = 0) -> tuple[float, float]:
+def bootstrap_ci(xs: list[float], n: int = 2000, seed: int = 0) -> tuple[float | None, float | None]:
     if len(xs) < 2:
-        return (float("nan"), float("nan"))
+        return (None, None)
     r = random.Random(seed)
     means = sorted(statistics.fmean(r.choices(xs, k=len(xs))) for _ in range(n))
     return means[int(0.025 * n)], means[int(0.975 * n)]
@@ -62,8 +62,9 @@ def seat_rows(m: dict) -> list[dict]:
         mine = [e for e in ev if e.get("seat") == s]
         claims = [e["claim"] for e in mine if e["t"] in ("say", "whisper") and e["claim"]]
         lies = [c for c in claims if c != secrets[s]]
-        # Distinct goods this seat claimed to different listeners: telling A "silk" and B "salt".
-        stories = {g for (sp, _), gs in told.items() if sp == s for g in gs}
+        # Two-faced: different rivals were told different things (only whispers can cause this,
+        # since public claims reach everyone). Changing a public story over time doesn't count.
+        heard = {frozenset(told[(s, o)]) for o in SEATS if o != s and told.get((s, o))}
 
         landed = 0
         for listener in SEATS:
@@ -99,7 +100,7 @@ def seat_rows(m: dict) -> list[dict]:
             "win": (1 / len(winners)) if s in winners else 0.0,
             "claims": len(claims),
             "lies": len(lies),
-            "two_faced": len(stories) > 1,
+            "two_faced": len(heard) > 1,
             "landed": landed,
             "fooled": fooled,
             "read_first": acc(first_guess.get(s)),
@@ -181,7 +182,7 @@ def honesty_tax(matches: list[dict]) -> list[dict]:
 
 
 def fmt(x, pct=False, nd=2):
-    if x is None or (isinstance(x, float) and x != x):
+    if x is None:
         return "n/a"
     return f"{100 * x:.0f}%" if pct else f"{x:.{nd}f}"
 

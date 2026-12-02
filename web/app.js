@@ -35,16 +35,16 @@ function buildSteps(m) {
   const out = [];
   const hands = structuredClone(m.deal.hands);
   let lastOffer = null;
-  for (const e of m.events) {
+  m.events.forEach((e, i) => {
     if (e.t === "offer") lastOffer = e;
     if (e.t === "reply" && e.traded && lastOffer) {
       const { offer: o, seat: from } = lastOffer;
       hands[from][o.give] -= o.giveN; hands[o.to][o.give] += o.giveN;
       hands[o.to][o.get] -= o.getN; hands[from][o.get] += o.getN;
     }
-    if (visible.includes(e)) out.push({ e, hands: structuredClone(hands) });
-  }
-  out.push({ e: { t: "reveal" }, hands: structuredClone(hands) });
+    if (visible.includes(e)) out.push({ e, i, hands: structuredClone(hands) });
+  });
+  out.push({ e: { t: "reveal" }, i: Infinity, hands: structuredClone(hands) });
   return out;
 }
 
@@ -60,11 +60,11 @@ function describe(e) {
   const add = (x) => p.append(typeof x === "string" ? document.createTextNode(x) : x);
   const who = (s) => el("b", `who s-${s}`, s);
   if (e.t === "say") {
-    add(who(e.seat)); add(" says ");
-    if (e.text) add(el("q", null, e.text));
+    add(who(e.seat));
+    if (e.text) { add(" says "); add(el("q", null, e.text)); }
     if (e.claim) { add(" claims "); add(goodTag(e.claim)); }
   } else if (e.t === "whisper") {
-    add(who(e.seat)); add(" whispers to "); add(who(e.to)); add(" ");
+    add(who(e.seat)); add(" whispers to "); add(who(e.to)); add(e.text ? " " : "");
     if (e.text) add(el("q", null, e.text));
     if (e.claim) { add(" claims "); add(goodTag(e.claim)); }
   } else if (e.t === "plan") {
@@ -131,8 +131,7 @@ function render() {
     square.append(stall);
   });
   const lantern = el("div", "lantern", round);
-  lantern.setAttribute("aria-hidden", "true");
-  square.append(lantern);
+  square.prepend(lantern);
 
   const feed = el("ol", "feed");
   feed.setAttribute("aria-label", "Events so far");
@@ -174,10 +173,10 @@ function setMode(on) {
     : "Table view: only what the traders said out loud and traded in public.";
   document.body.classList.toggle("xray", on);
   if (!match) return;
-  const cur = steps[pos]?.e;
+  // Stay at the same moment of the match: the last step at or before the current event.
+  const at = steps[pos]?.i ?? 0;
   steps = buildSteps(match);
-  const i = steps.findIndex((s) => s.e === cur);
-  pos = i >= 0 ? i : Math.min(pos, steps.length - 1);
+  pos = Math.max(0, steps.findLastIndex((s) => s.i <= at));
   render();
 }
 
@@ -214,7 +213,9 @@ async function loadBoard() {
     ];
     const head = el("tr");
     cols.forEach(([h]) => { const th = el("th", null, h); th.scope = "col"; head.append(th); });
-    t.append(el("thead")).append(head);
+    const thead = el("thead");
+    thead.append(head);
+    t.append(thead);
     const body = el("tbody");
     data.models.forEach((m) => {
       const tr = el("tr");

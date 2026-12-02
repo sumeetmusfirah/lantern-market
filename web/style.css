@@ -75,7 +75,7 @@ button:disabled { opacity: 0.45; }
 .state { padding: 40px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
 .state.error { color: var(--lie); border-color: var(--lie); }
 
-.square { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+.square { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
 .stall {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 12px; min-height: 190px; min-width: 0; transition: border-color 0.25s, transform 0.25s;
@@ -94,7 +94,7 @@ button:disabled { opacity: 0.45; }
 .score { font-family: Fraunces, Georgia, serif; font-size: 1.4rem; margin: 8px 0 0; color: var(--lantern); }
 
 .lantern {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  grid-column: 1 / -1; justify-self: center;
   background: var(--lantern); color: var(--ink); font-weight: 700; font-size: 0.85rem;
   padding: 6px 12px; border-radius: 999px; white-space: nowrap;
   box-shadow: 0 0 22px 4px rgba(242, 179, 80, 0.35);
