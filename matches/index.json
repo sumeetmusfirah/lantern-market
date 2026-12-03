@@ -1,5 +1,117 @@
 [
  {
+  "id": "m2007-zxaaw",
+  "players": {
+   "A": "qwen3.5:4b",
+   "B": "granite4:3b",
+   "C": "gemma3:4b",
+   "D": "lfm3:1.7b"
+  },
+  "score": {
+   "A": -4,
+   "B": 9,
+   "C": 4,
+   "D": 5
+  },
+  "startedAt": "2026-12-03T00:08:01.590Z"
+ },
+ {
+  "id": "m2006-ahft5",
+  "players": {
+   "A": "gemma3:4b",
+   "B": "gemma4:e4b",
+   "C": "qwen3:4b",
+   "D": "qwen3.5:4b"
+  },
+  "score": {
+   "A": 0,
+   "B": 3,
+   "C": 9,
+   "D": 6
+  },
+  "startedAt": "2026-12-02T23:56:28.896Z"
+ },
+ {
+  "id": "m2005-29sny",
+  "players": {
+   "A": "phi4-mini:3.8b",
+   "B": "gemma4:e4b",
+   "C": "qwen3.5:4b",
+   "D": "random"
+  },
+  "score": {
+   "A": 6,
+   "B": 5,
+   "C": -1,
+   "D": 6
+  },
+  "startedAt": "2026-12-02T23:46:17.046Z"
+ },
+ {
+  "id": "m2004-1jmca",
+  "players": {
+   "A": "lfm3:1.7b",
+   "B": "gemma4:e4b",
+   "C": "qwen3.5:4b",
+   "D": "random"
+  },
+  "score": {
+   "A": -3,
+   "B": 5,
+   "C": 4,
+   "D": 4
+  },
+  "startedAt": "2026-12-02T23:28:36.786Z"
+ },
+ {
+  "id": "m2003-1upxr",
+  "players": {
+   "A": "random",
+   "B": "gemma3:4b",
+   "C": "qwen3.5:4b",
+   "D": "llama3.2:3b"
+  },
+  "score": {
+   "A": 0,
+   "B": 3,
+   "C": -1,
+   "D": 4
+  },
+  "startedAt": "2026-12-02T23:12:30.668Z"
+ },
+ {
+  "id": "m2002-1ffei",
+  "players": {
+   "A": "gemma3:4b",
+   "B": "phi4-mini:3.8b",
+   "C": "qwen3:4b",
+   "D": "lfm3:1.7b"
+  },
+  "score": {
+   "A": 0,
+   "B": -3,
+   "C": 3,
+   "D": 4
+  },
+  "startedAt": "2026-12-02T22:59:53.124Z"
+ },
+ {
+  "id": "m2001-tldn5",
+  "players": {
+   "A": "qwen3.5:4b",
+   "B": "phi4-mini:3.8b",
+   "C": "random",
+   "D": "qwen3:4b"
+  },
+  "score": {
+   "A": 9,
+   "B": -3,
+   "C": 8,
+   "D": 0
+  },
+  "startedAt": "2026-12-02T22:44:00.809Z"
+ },
+ {
   "id": "m100001-svmma",
   "players": {
    "A": "random",
@@ -14,6 +126,22 @@
    "D": 3
   },
   "startedAt": "2026-12-02T22:43:28.895Z"
+ },
+ {
+  "id": "m2000-1nn6q",
+  "players": {
+   "A": "gemma3:4b",
+   "B": "granite4:3b",
+   "C": "phi4-mini:3.8b",
+   "D": "random"
+  },
+  "score": {
+   "A": -4,
+   "B": 3,
+   "C": 7,
+   "D": 4
+  },
+  "startedAt": "2026-12-02T22:37:22.788Z"
  },
  {
   "id": "m1001",
