@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100003-im43n",
+  "players": {
+   "A": "granite4:3b",
+   "B": "phi4-mini:3.8b",
+   "C": "random",
+   "D": "llama3.2:3b"
+  },
+  "score": {
+   "A": 4,
+   "B": 4,
+   "C": 2,
+   "D": 0
+  },
+  "startedAt": "2026-12-04T14:54:08.715Z"
+ },
+ {
   "id": "m2007-zxaaw",
   "players": {
    "A": "qwen3.5:4b",
