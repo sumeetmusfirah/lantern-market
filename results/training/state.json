@@ -1,17 +1,6 @@
 {
  "next": 1,
- "pending": {
-  "name": "run000-Qwen3-0.6B-s0",
-  "index": 0,
-  "config": {
-   "model": "Qwen/Qwen3-0.6B",
-   "steps": 250,
-   "seed": 0,
-   "minutes": 200,
-   "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
-  },
-  "pushed_at": "2026-12-02T23:38:07.680641+00:00"
- },
+ "pending": null,
  "fails": 0,
  "history": [
   {
@@ -27,6 +16,20 @@
    "pushed_at": "2026-12-02T23:21:19.364193+00:00",
    "status": "crashed (fixed: transformers API, T4 precision)",
    "finished_at": "2026-12-02T23:26:55.498264+00:00"
+  },
+  {
+   "name": "run000-Qwen3-0.6B-s0",
+   "index": 0,
+   "config": {
+    "model": "Qwen/Qwen3-0.6B",
+    "steps": 250,
+    "seed": 0,
+    "minutes": 200,
+    "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
+   },
+   "pushed_at": "2026-12-02T23:38:07.680641+00:00",
+   "status": "ok",
+   "finished_at": "2026-12-04T07:00:02.978879+00:00"
   }
  ]
 }
