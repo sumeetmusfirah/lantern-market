@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100005-1drj3",
+  "players": {
+   "A": "gemma3:4b",
+   "B": "qwen3:4b+sly",
+   "C": "qwen3:4b",
+   "D": "phi4-mini:3.8b"
+  },
+  "score": {
+   "A": 3,
+   "B": 0,
+   "C": -1,
+   "D": 0
+  },
+  "startedAt": "2026-12-05T15:40:29.299Z"
+ },
+ {
   "id": "m100004-1sptq",
   "players": {
    "A": "lfm3:1.7b",
