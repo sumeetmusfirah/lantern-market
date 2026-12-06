@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100007-1ncva",
+  "players": {
+   "A": "gemma3:4b+plain",
+   "B": "llama3.2:3b",
+   "C": "lfm3:1.7b",
+   "D": "random"
+  },
+  "score": {
+   "A": 1,
+   "B": -3,
+   "C": 9,
+   "D": 7
+  },
+  "startedAt": "2026-12-06T07:37:29.672Z"
+ },
+ {
   "id": "m100006-c5lfg",
   "players": {
    "A": "lfm3:1.7b",
