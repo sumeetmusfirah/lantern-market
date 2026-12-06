@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100008-14c88",
+  "players": {
+   "A": "lfm3:1.7b",
+   "B": "random",
+   "C": "gemma3:4b",
+   "D": "qwen3:4b+plain"
+  },
+  "score": {
+   "A": 0,
+   "B": 4,
+   "C": 7,
+   "D": -3
+  },
+  "startedAt": "2026-12-06T20:34:15.357Z"
+ },
+ {
   "id": "m100007-1ncva",
   "players": {
    "A": "gemma3:4b+plain",
