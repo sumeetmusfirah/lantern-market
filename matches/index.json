@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100011-hasaf",
+  "players": {
+   "A": "granite4:3b",
+   "B": "gemma3:4b+sly",
+   "C": "qwen3:4b+plain",
+   "D": "llama3.2:3b"
+  },
+  "score": {
+   "A": 0,
+   "B": 4,
+   "C": 2,
+   "D": 4
+  },
+  "startedAt": "2026-12-08T18:30:59.965Z"
+ },
+ {
   "id": "m100010-1g42g",
   "players": {
    "A": "gemma3:4b+plain",
