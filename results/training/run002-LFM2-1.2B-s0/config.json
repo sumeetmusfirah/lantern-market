@@ -1,0 +1,7 @@
+{
+ "model": "LiquidAI/LFM2-1.2B",
+ "steps": 200,
+ "seed": 0,
+ "minutes": 200,
+ "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
+}

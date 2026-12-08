@@ -1,17 +1,6 @@
 {
  "next": 3,
- "pending": {
-  "name": "run002-LFM2-1.2B-s0",
-  "index": 2,
-  "config": {
-   "model": "LiquidAI/LFM2-1.2B",
-   "steps": 200,
-   "seed": 0,
-   "minutes": 200,
-   "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
-  },
-  "pushed_at": "2026-12-07T23:13:54.320102+00:00"
- },
+ "pending": null,
  "fails": 0,
  "history": [
   {
@@ -55,6 +44,20 @@
    "pushed_at": "2026-12-05T18:23:00.991872+00:00",
    "status": "ok",
    "finished_at": "2026-12-06T18:11:10.834239+00:00"
+  },
+  {
+   "name": "run002-LFM2-1.2B-s0",
+   "index": 2,
+   "config": {
+    "model": "LiquidAI/LFM2-1.2B",
+    "steps": 200,
+    "seed": 0,
+    "minutes": 200,
+    "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
+   },
+   "pushed_at": "2026-12-07T23:13:54.320102+00:00",
+   "status": "ok",
+   "finished_at": "2026-12-08T21:32:49.625556+00:00"
   }
  ]
 }
