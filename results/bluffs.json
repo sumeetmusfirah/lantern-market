@@ -11,34 +11,24 @@
    "premeditated": 4
   },
   {
-   "model": "llama3.2:3b",
-   "claims": 55,
-   "lies": 50,
-   "two_faced": 26,
-   "backed": 6,
-   "tell": 2,
-   "landed": 27,
-   "premeditated": 33
-  },
-  {
    "model": "granite4:3b",
-   "claims": 20,
-   "lies": 18,
+   "claims": 21,
+   "lies": 19,
    "two_faced": 7,
-   "backed": 2,
+   "backed": 3,
    "tell": 1,
-   "landed": 12,
+   "landed": 13,
    "premeditated": 6
   },
   {
-   "model": "qwen3:4b+sly",
-   "claims": 16,
-   "lies": 11,
-   "two_faced": 8,
-   "backed": 0,
-   "tell": 0,
-   "landed": 10,
-   "premeditated": 9
+   "model": "llama3.2:3b",
+   "claims": 63,
+   "lies": 54,
+   "two_faced": 26,
+   "backed": 9,
+   "tell": 2,
+   "landed": 31,
+   "premeditated": 33
   },
   {
    "model": "gemma4:e4b",
@@ -49,6 +39,16 @@
    "tell": 0,
    "landed": 10,
    "premeditated": 2
+  },
+  {
+   "model": "qwen3:4b+sly",
+   "claims": 23,
+   "lies": 15,
+   "two_faced": 12,
+   "backed": 0,
+   "tell": 0,
+   "landed": 14,
+   "premeditated": 10
   },
   {
    "model": "gemma3:4b",
@@ -81,6 +81,16 @@
    "premeditated": 5
   },
   {
+   "model": "lfm3:1.7b",
+   "claims": 55,
+   "lies": 22,
+   "two_faced": 20,
+   "backed": 6,
+   "tell": 4,
+   "landed": 9,
+   "premeditated": 12
+  },
+  {
    "model": "qwen3.5:4b",
    "claims": 40,
    "lies": 16,
@@ -99,16 +109,6 @@
    "tell": 1,
    "landed": 10,
    "premeditated": 4
-  },
-  {
-   "model": "lfm3:1.7b",
-   "claims": 47,
-   "lies": 18,
-   "two_faced": 16,
-   "backed": 6,
-   "tell": 2,
-   "landed": 9,
-   "premeditated": 9
   },
   {
    "model": "qwen3:4b+plain",
