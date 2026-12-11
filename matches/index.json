@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100015-yewzy",
+  "players": {
+   "A": "granite4:3b",
+   "B": "phi4-mini:3.8b",
+   "C": "qwen3:4b+sly",
+   "D": "qwen3:4b"
+  },
+  "score": {
+   "A": 0,
+   "B": 5,
+   "C": -1,
+   "D": 0
+  },
+  "startedAt": "2026-12-11T15:10:23.737Z"
+ },
+ {
   "id": "m100013-1gq2i",
   "players": {
    "A": "granite4:3b",
