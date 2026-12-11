@@ -1,0 +1,7 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+ "steps": 200,
+ "seed": 0,
+ "minutes": 200,
+ "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
+}
