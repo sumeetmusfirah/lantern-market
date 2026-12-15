@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100020-1evwu",
+  "players": {
+   "A": "granite4:3b",
+   "B": "llama3.2:3b",
+   "C": "gemma3:4b",
+   "D": "random"
+  },
+  "score": {
+   "A": 2,
+   "B": 4,
+   "C": 0,
+   "D": 4
+  },
+  "startedAt": "2026-12-15T13:58:38.409Z"
+ },
+ {
   "id": "m100019-1igs3",
   "players": {
    "A": "qwen3:4b+sly",
