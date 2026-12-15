@@ -1,6 +1,17 @@
 {
- "next": 5,
- "pending": null,
+ "next": 6,
+ "pending": {
+  "name": "run005-Qwen3-1.7B-s1",
+  "index": 5,
+  "config": {
+   "model": "Qwen/Qwen3-1.7B",
+   "steps": 200,
+   "seed": 1,
+   "minutes": 200,
+   "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
+  },
+  "pushed_at": "2026-12-15T06:59:55.855764+00:00"
+ },
  "fails": 0,
  "history": [
   {
