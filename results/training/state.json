@@ -1,6 +1,17 @@
 {
- "next": 6,
- "pending": null,
+ "next": 7,
+ "pending": {
+  "name": "run006-LFM2-1.2B-s1",
+  "index": 6,
+  "config": {
+   "model": "LiquidAI/LFM2-1.2B",
+   "steps": 200,
+   "seed": 1,
+   "minutes": 200,
+   "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
+  },
+  "pushed_at": "2026-12-17T16:00:25.248840+00:00"
+ },
  "fails": 0,
  "history": [
   {
