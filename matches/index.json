@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100026-1lkfe",
+  "players": {
+   "A": "phi4-mini:3.8b",
+   "B": "random",
+   "C": "gemma3:4b",
+   "D": "qwen3:4b+sly"
+  },
+  "score": {
+   "A": 3,
+   "B": 9,
+   "C": 2,
+   "D": 2
+  },
+  "startedAt": "2026-12-18T05:26:18.042Z"
+ },
+ {
   "id": "m100025-1hgam",
   "players": {
    "A": "llama3.2:3b",
