@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100032-pse9o",
+  "players": {
+   "A": "qwen3.5:4b",
+   "B": "gemma3:4b",
+   "C": "qwen3:4b",
+   "D": "granite4:3b"
+  },
+  "score": {
+   "A": 0,
+   "B": 2,
+   "C": 1,
+   "D": 3
+  },
+  "startedAt": "2026-12-19T21:21:54.827Z"
+ },
+ {
   "id": "m100031-ev1b1",
   "players": {
    "A": "qwen3:4b",
