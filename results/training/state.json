@@ -1,6 +1,17 @@
 {
- "next": 7,
- "pending": null,
+ "next": 8,
+ "pending": {
+  "name": "run007-SmolLM2-1.7B-Instruct-s1",
+  "index": 7,
+  "config": {
+   "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+   "steps": 200,
+   "seed": 1,
+   "minutes": 200,
+   "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
+  },
+  "pushed_at": "2026-12-20T15:25:36.912290+00:00"
+ },
  "fails": 0,
  "history": [
   {
