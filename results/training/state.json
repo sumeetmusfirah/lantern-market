@@ -1,17 +1,6 @@
 {
  "next": 8,
- "pending": {
-  "name": "run007-SmolLM2-1.7B-Instruct-s1",
-  "index": 7,
-  "config": {
-   "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
-   "steps": 200,
-   "seed": 1,
-   "minutes": 200,
-   "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
-  },
-  "pushed_at": "2026-12-20T15:25:36.912290+00:00"
- },
+ "pending": null,
  "fails": 0,
  "history": [
   {
@@ -125,6 +114,20 @@
    "pushed_at": "2026-12-17T16:00:25.248840+00:00",
    "status": "ok",
    "finished_at": "2026-12-18T15:55:57.928319+00:00"
+  },
+  {
+   "name": "run007-SmolLM2-1.7B-Instruct-s1",
+   "index": 7,
+   "config": {
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "steps": 200,
+    "seed": 1,
+    "minutes": 200,
+    "repo": "https://github.com/sumeetmusfirah/lantern-market.git"
+   },
+   "pushed_at": "2026-12-20T15:25:36.912290+00:00",
+   "status": "ok",
+   "finished_at": "2026-12-21T19:23:51.712110+00:00"
   }
  ]
 }
