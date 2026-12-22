@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100040-ufz2b",
+  "players": {
+   "A": "phi4-mini:3.8b",
+   "B": "lfm3:1.7b",
+   "C": "random",
+   "D": "gemma3:4b"
+  },
+  "score": {
+   "A": 5,
+   "B": -3,
+   "C": 0,
+   "D": 2
+  },
+  "startedAt": "2026-12-22T23:09:31.273Z"
+ },
+ {
   "id": "m100039-f90os",
   "players": {
    "A": "qwen3:4b",
