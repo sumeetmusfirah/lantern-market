@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100043-1xkpe",
+  "players": {
+   "A": "phi4-mini:3.8b",
+   "B": "qwen3.5:4b",
+   "C": "llama3.2:3b",
+   "D": "qwen3:4b"
+  },
+  "score": {
+   "A": 3,
+   "B": 1,
+   "C": 1,
+   "D": 7
+  },
+  "startedAt": "2026-12-23T22:58:59.235Z"
+ },
+ {
   "id": "m100042-1gfg3",
   "players": {
    "A": "qwen3:4b+sly",
