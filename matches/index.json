@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100041-b6lby",
+  "players": {
+   "A": "llama3.2:3b",
+   "B": "qwen3.5:4b",
+   "C": "qwen3:4b+sly",
+   "D": "qwen3:4b+plain"
+  },
+  "score": {
+   "A": 4,
+   "B": 5,
+   "C": 11,
+   "D": 2
+  },
+  "startedAt": "2026-12-23T06:03:00.204Z"
+ },
+ {
   "id": "m100040-ufz2b",
   "players": {
    "A": "phi4-mini:3.8b",
