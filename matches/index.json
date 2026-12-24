@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100044-rwifo",
+  "players": {
+   "A": "phi4-mini:3.8b",
+   "B": "qwen3:4b",
+   "C": "llama3.2:3b",
+   "D": "random"
+  },
+  "score": {
+   "A": 3,
+   "B": 0,
+   "C": -1,
+   "D": 10
+  },
+  "startedAt": "2026-12-24T06:09:12.435Z"
+ },
+ {
   "id": "m100043-1xkpe",
   "players": {
    "A": "phi4-mini:3.8b",
