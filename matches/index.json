@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100048-1utsa",
+  "players": {
+   "A": "gemma3:4b+plain",
+   "B": "llama3.2:3b",
+   "C": "qwen3:4b+sly",
+   "D": "gemma3:4b"
+  },
+  "score": {
+   "A": 0,
+   "B": 11,
+   "C": -3,
+   "D": 4
+  },
+  "startedAt": "2026-12-25T13:50:15.222Z"
+ },
+ {
   "id": "m100047-132qd",
   "players": {
    "A": "phi4-mini:3.8b",
