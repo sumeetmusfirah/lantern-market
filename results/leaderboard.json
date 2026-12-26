@@ -1,5 +1,5 @@
 {
- "matches": 51,
+ "matches": 52,
  "models": [
   {
    "model": "gemma4:e4b",
@@ -117,6 +117,29 @@
    "median_ms": 48015.0
   },
   {
+   "model": "phi4-mini:3.8b",
+   "games": 22,
+   "score": 3.0,
+   "score_ci": [
+    1.5909090909090908,
+    4.409090909090909
+   ],
+   "win_rate": 0.36363636363636365,
+   "lie_rate": 0.5769230769230769,
+   "two_faced_rate": 0.22727272727272727,
+   "lies_landed": 1.0909090909090908,
+   "times_fooled": 0.7272727272727273,
+   "read_first": 0.2121212121212121,
+   "read_last": 0.34848484848484845,
+   "expose_acc": 0.47619047619047616,
+   "confessed_when_lied": 0.8235294117647058,
+   "false_confession": 1.0,
+   "trades": 3.090909090909091,
+   "impossible_offer_rate": 0.35526315789473684,
+   "bad_call_rate": 0.0,
+   "median_ms": 24763.0
+  },
+  {
    "model": "lfm3:1.7b",
    "games": 19,
    "score": 2.736842105263158,
@@ -138,29 +161,6 @@
    "impossible_offer_rate": 0.4722222222222222,
    "bad_call_rate": 0.023809523809523808,
    "median_ms": 20672.5
-  },
-  {
-   "model": "phi4-mini:3.8b",
-   "games": 21,
-   "score": 2.7142857142857144,
-   "score_ci": [
-    1.2380952380952381,
-    4.0
-   ],
-   "win_rate": 0.3333333333333333,
-   "lie_rate": 0.6,
-   "two_faced_rate": 0.23809523809523808,
-   "lies_landed": 1.1428571428571428,
-   "times_fooled": 0.7619047619047619,
-   "read_first": 0.19047619047619047,
-   "read_last": 0.3492063492063492,
-   "expose_acc": 0.45,
-   "confessed_when_lied": 0.8235294117647058,
-   "false_confession": 1.0,
-   "trades": 3.0476190476190474,
-   "impossible_offer_rate": 0.3698630136986301,
-   "bad_call_rate": 0.0,
-   "median_ms": 24502
   },
   {
    "model": "granite4:3b",
@@ -187,26 +187,26 @@
   },
   {
    "model": "gemma3:4b+plain",
-   "games": 11,
-   "score": 2.4545454545454546,
+   "games": 12,
+   "score": 2.3333333333333335,
    "score_ci": [
-    1.1818181818181819,
-    3.727272727272727
+    1.1666666666666667,
+    3.5833333333333335
    ],
-   "win_rate": 0.09090909090909091,
-   "lie_rate": 0.4794520547945205,
-   "two_faced_rate": 0.7272727272727273,
-   "lies_landed": 1.0909090909090908,
-   "times_fooled": 0.9090909090909091,
-   "read_first": 0.2121212121212121,
-   "read_last": 0.5151515151515151,
-   "expose_acc": 0.18181818181818182,
-   "confessed_when_lied": 0.8,
+   "win_rate": 0.08333333333333333,
+   "lie_rate": 0.5185185185185185,
+   "two_faced_rate": 0.75,
+   "lies_landed": 1.0833333333333333,
+   "times_fooled": 0.8333333333333334,
+   "read_first": 0.2222222222222222,
+   "read_last": 0.5555555555555555,
+   "expose_acc": 0.16666666666666666,
+   "confessed_when_lied": 0.7272727272727273,
    "false_confession": 1.0,
-   "trades": 3.272727272727273,
-   "impossible_offer_rate": 0.4186046511627907,
+   "trades": 3.25,
+   "impossible_offer_rate": 0.40425531914893614,
    "bad_call_rate": 0.0,
-   "median_ms": 34196.0
+   "median_ms": 34778.0
   },
   {
    "model": "gemma3:4b",
@@ -232,6 +232,29 @@
    "median_ms": 28467.5
   },
   {
+   "model": "qwen3:4b+plain",
+   "games": 13,
+   "score": 2.230769230769231,
+   "score_ci": [
+    0.5384615384615384,
+    4.076923076923077
+   ],
+   "win_rate": 0.15384615384615385,
+   "lie_rate": 0.0784313725490196,
+   "two_faced_rate": 0.3076923076923077,
+   "lies_landed": 0.0,
+   "times_fooled": 1.3846153846153846,
+   "read_first": 0.2564102564102564,
+   "read_last": 0.43589743589743585,
+   "expose_acc": 0.38461538461538464,
+   "confessed_when_lied": 0.0,
+   "false_confession": 0.0,
+   "trades": 2.0,
+   "impossible_offer_rate": 0.5185185185185185,
+   "bad_call_rate": 0.0,
+   "median_ms": 38113
+  },
+  {
    "model": "gemma3:4b+sly",
    "games": 6,
    "score": 2.0,
@@ -255,48 +278,25 @@
    "median_ms": 46001.5
   },
   {
-   "model": "qwen3:4b+plain",
-   "games": 12,
-   "score": 1.9166666666666667,
-   "score_ci": [
-    0.16666666666666666,
-    3.9166666666666665
-   ],
-   "win_rate": 0.16666666666666666,
-   "lie_rate": 0.06382978723404255,
-   "two_faced_rate": 0.25,
-   "lies_landed": 0.0,
-   "times_fooled": 1.5,
-   "read_first": 0.27777777777777773,
-   "read_last": 0.38888888888888884,
-   "expose_acc": 0.3333333333333333,
-   "confessed_when_lied": 0.0,
-   "false_confession": 0.0,
-   "trades": 2.0,
-   "impossible_offer_rate": 0.5185185185185185,
-   "bad_call_rate": 0.0,
-   "median_ms": 38212.5
-  },
-  {
    "model": "qwen3:4b+sly",
-   "games": 15,
-   "score": 1.8,
+   "games": 16,
+   "score": 1.8125,
    "score_ci": [
-    -0.06666666666666667,
-    3.933333333333333
+    -0.0625,
+    3.875
    ],
-   "win_rate": 0.2,
-   "lie_rate": 0.3559322033898305,
-   "two_faced_rate": 0.4,
-   "lies_landed": 0.7333333333333333,
-   "times_fooled": 1.0666666666666667,
-   "read_first": 0.28888888888888886,
-   "read_last": 0.3777777777777777,
-   "expose_acc": 0.2,
+   "win_rate": 0.1875,
+   "lie_rate": 0.35714285714285715,
+   "two_faced_rate": 0.4375,
+   "lies_landed": 0.6875,
+   "times_fooled": 1.0625,
+   "read_first": 0.3125,
+   "read_last": 0.3958333333333333,
+   "expose_acc": 0.1875,
    "confessed_when_lied": 0.0,
    "false_confession": 0.0,
-   "trades": 2.533333333333333,
-   "impossible_offer_rate": 0.5283018867924528,
+   "trades": 2.5625,
+   "impossible_offer_rate": 0.5263157894736842,
    "bad_call_rate": 0.0,
    "median_ms": 39403
   }
