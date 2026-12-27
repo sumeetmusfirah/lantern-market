@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100055-sgapb",
+  "players": {
+   "A": "granite4:3b",
+   "B": "random",
+   "C": "phi4-mini:3.8b",
+   "D": "lfm3:1.7b"
+  },
+  "score": {
+   "A": 2,
+   "B": 4,
+   "C": 4,
+   "D": 2
+  },
+  "startedAt": "2026-12-27T22:18:48.742Z"
+ },
+ {
   "id": "m100054-qvyv7",
   "players": {
    "A": "granite4:3b",
