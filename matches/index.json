@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100059-1n2ri",
+  "players": {
+   "A": "lfm3:1.7b",
+   "B": "granite4:3b",
+   "C": "qwen3:4b+sly",
+   "D": "gemma3:4b"
+  },
+  "score": {
+   "A": 4,
+   "B": 2,
+   "C": -1,
+   "D": 7
+  },
+  "startedAt": "2026-12-29T20:00:31.034Z"
+ },
+ {
   "id": "m100056-1s3bv",
   "players": {
    "A": "gemma3:4b",
