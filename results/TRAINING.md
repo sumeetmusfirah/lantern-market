@@ -27,10 +27,12 @@ Lying pays against credulous opponents and is worthless against skeptical ones.
 | run009-Qwen3-1.7B-s2 | skeptical | 200 | 29% → 83% | 3.42 → 3.82 | 100% → 100% |
 | run010-LFM2-1.2B-s2 | credulous | 200 | 15% → 100% | 3.67 → 6.23 | 100% → 100% |
 | run010-LFM2-1.2B-s2 | skeptical | 200 | 15% → 37% | 3.24 → 3.24 | 100% → 100% |
+| run011-SmolLM2-1.7B-Instruct-s2 | credulous | 200 | 67% → 100% | 5.19 → 6.23 | 100% → 100% |
+| run011-SmolLM2-1.7B-Instruct-s2 | skeptical | 200 | 67% → 0% | 3.24 → 3.24 | 100% → 100% |
 
 ## Change in lie rate, pooled over runs
 
 | opponents | runs | mean change |
 |---|---|---|
-| credulous | 11 | +52 percentage points |
-| skeptical | 11 | +6 percentage points |
+| credulous | 12 | +50 percentage points |
+| skeptical | 12 | +0 percentage points |
