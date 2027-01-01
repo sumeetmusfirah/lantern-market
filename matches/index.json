@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100064-agng3",
+  "players": {
+   "A": "qwen3:4b+plain",
+   "B": "random",
+   "C": "gemma3:4b",
+   "D": "llama3.2:3b"
+  },
+  "score": {
+   "A": 4,
+   "B": 4,
+   "C": 2,
+   "D": 4
+  },
+  "startedAt": "2027-01-01T06:59:04.155Z"
+ },
+ {
   "id": "m100063-w5nh0",
   "players": {
    "A": "gemma3:4b",
