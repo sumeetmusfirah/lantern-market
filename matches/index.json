@@ -1,5 +1,21 @@
 [
  {
+  "id": "m100066-1j9g9",
+  "players": {
+   "A": "random",
+   "B": "gemma3:4b+plain",
+   "C": "gemma3:4b+sly",
+   "D": "granite4:3b"
+  },
+  "score": {
+   "A": 6,
+   "B": -4,
+   "C": 5,
+   "D": 5
+  },
+  "startedAt": "2027-01-02T06:19:48.855Z"
+ },
+ {
   "id": "m100065-1w9vk",
   "players": {
    "A": "random",
